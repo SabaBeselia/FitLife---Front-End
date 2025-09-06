@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FitLife</title>
+    <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard-background">
+        <div class="background-animation"></div>
+        <div class="floating-particles" id="floatingParticles"></div>
+    </div>
+
+
+    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="28" height="28" fill="white" viewBox="0 0 24 24">
+                        <path d="M12 2L2 7v10c0 5.55 3.84 9.739 9 9.899 5.16-.16 9-4.349 9-9.899V7l-10-5z"/>
+                    </svg>
+                </div>
+                FitLife
+            </div>
+        </div>
+        <nav>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" onclick="showSection('overview')">
+                        <span class="nav-icon">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+                            </svg>
+                        </span> 
+                        Overview
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showSection('exercises')">
+                        <span class="nav-icon">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </span> 
+                        Exercises
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showSection('nutrition')">
+                        <span class="nav-icon">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                            </svg>
+                        </span> 
+                        Nutrition
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="showSection('profile')">
+                        <span class="nav-icon">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </span> 
+                        Profile
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="header-title" id="pageTitle">Dashboard Overview</h1>
+            <div class="user-info">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <span class="user-name" id="userName">User</span>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+
+        <div id="alertContainer"></div>
+
+
+        <section id="overview" class="content-section active">
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <h3>Current Weight</h3>
+                    <div>
+                        <span class="stat-value" id="currentWeight">--</span>
+                        <span class="stat-unit">kg</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h3>BMI</h3>
+                    <div>
+                        <span class="stat-value" id="bmi">--</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h3>Daily Calories</h3>
+                    <div>
+                        <span class="stat-value" id="dailyCalories">--</span>
+                        <span class="stat-unit">kcal</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <h3>Workouts This Week</h3>
+                    <div>
+                        <span class="stat-value" id="weeklyWorkouts">--</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section active">
+                <h2 class="section-title">Today's Summary</h2>
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <h3>Calories Consumed</h3>
+                        <div>
+                            <span class="stat-value" id="caloriesConsumed">0</span>
+                            <span class="stat-unit">kcal</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Calories Burned</h3>
+                        <div>
+                            <span class="stat-value" id="caloriesBurned">0</span>
+                            <span class="stat-unit">kcal</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Exercise Time</h3>
+                        <div>
+                            <span class="stat-value" id="exerciseTime">0</span>
+                            <span class="stat-unit">min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </section>
+
+
+        <section id="exercises" class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Exercise Tracking</h2>
+                <button class="btn btn-primary" onclick="showExerciseForm()">Add Exercise</button>
+            </div>
+
+
+            <div id="exerciseForm" style="display: none; margin-bottom: 30px;">
+                <form onsubmit="addExercise(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="exerciseName">Exercise Name</label>
+                            <input type="text" id="exerciseName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="exerciseCategory">Category</label>
+                            <select id="exerciseCategory" required>
+                                <option value="">Select Category</option>
+                                <option value="Cardio">Cardio</option>
+                                <option value="Strength">Strength</option>
+                                <option value="Flexibility">Flexibility</option>
+                                <option value="Balance">Balance</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="exerciseDuration">Duration (minutes)</label>
+                            <input type="number" id="exerciseDuration" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="exerciseSets">Sets</label>
+                            <input type="number" id="exerciseSets" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="exerciseReps">Reps</label>
+                            <input type="number" id="exerciseReps" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="exerciseWeight">Weight (kg)</label>
+                            <input type="number" id="exerciseWeight" min="0" step="0.5">
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <button type="submit" class="btn btn-primary">Save Exercise</button>
+                        <button type="button" class="btn btn-secondary" onclick="hideExerciseForm()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Exercise</th>
+                        <th>Category</th>
+                        <th>Duration</th>
+                        <th>Sets x Reps</th>
+                        <th>Weight</th>
+                        <th>Calories</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="exerciseList">
+                    <tr>
+                        <td colspan="7" style="text-align: center;">Loading exercises...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+  
+        <section id="nutrition" class="content-section">
+            <div class="section-header">
+                <h2 class="section-title">Nutrition Tracking</h2>
+                <button class="btn btn-primary" onclick="showFoodForm()">Add Food</button>
+            </div>
+
+
+            <div id="foodForm" style="display: none; margin-bottom: 30px;">
+                <form onsubmit="addFood(event)">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="foodName">Food Name</label>
+                            <input type="text" id="foodName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="foodQuantity">Quantity</label>
+                            <input type="number" id="foodQuantity" min="0.1" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="foodUnit">Unit</label>
+                            <select id="foodUnit" required>
+                                <option value="">Select Unit</option>
+                                <option value="grams">Grams</option>
+                                <option value="pieces">Pieces</option>
+                                <option value="cups">Cups</option>
+                                <option value="ml">ML</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="foodCalories">Calories</label>
+                            <input type="number" id="foodCalories" min="0" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="foodProtein">Protein (g)</label>
+                            <input type="number" id="foodProtein" min="0" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="foodCarbs">Carbs (g)</label>
+                            <input type="number" id="foodCarbs" min="0" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="foodFat">Fat (g)</label>
+                            <input type="number" id="foodFat" min="0" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="mealType">Meal Type</label>
+                            <select id="mealType" required>
+                                <option value="">Select Meal</option>
+                                <option value="Breakfast">Breakfast</option>
+                                <option value="Lunch">Lunch</option>
+                                <option value="Dinner">Dinner</option>
+                                <option value="Snack">Snack</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <button type="submit" class="btn btn-primary">Save Food</button>
+                        <button type="button" class="btn btn-secondary" onclick="hideFoodForm()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Food</th>
+                        <th>Quantity</th>
+                        <th>Calories</th>
+                        <th>Protein</th>
+                        <th>Carbs</th>
+                        <th>Fat</th>
+                        <th>Meal</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="foodList">
+                    <tr>
+                        <td colspan="8" style="text-align: center;">Loading food entries...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+
+        <section id="profile" class="content-section">
+            <h2 class="section-title">My Profile</h2>
+            <form onsubmit="updateProfile(event)">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="profileFirstName">First Name</label>
+                        <input type="text" id="profileFirstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileLastName">Last Name</label>
+                        <input type="text" id="profileLastName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileEmail">Email</label>
+                        <input type="email" id="profileEmail" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileHeight">Height (cm)</label>
+                        <input type="number" id="profileHeight" min="50" max="300" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileWeight">Weight (kg)</label>
+                        <input type="number" id="profileWeight" min="30" max="300" step="0.1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileActivity">Activity Level</label>
+                        <select id="profileActivity" required>
+                            <option value="Sedentary">Sedentary</option>
+                            <option value="Light">Light</option>
+                            <option value="Moderate">Moderate</option>
+                            <option value="Active">Active</option>
+                            <option value="VeryActive">Very Active</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <button type="submit" class="btn btn-primary">Update Profile</button>
+                </div>
+            </form>
+
+            <div style="margin-top: 40px;">
+                <h3>Calculated Metrics</h3>
+                <div class="dashboard-grid" style="margin-top: 20px;">
+                    <div class="stat-card">
+                        <h3>BMR (Basal Metabolic Rate)</h3>
+                        <div>
+                            <span class="stat-value" id="profileBMR">--</span>
+                            <span class="stat-unit">kcal/day</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>TDEE (Total Daily Energy)</h3>
+                        <div>
+                            <span class="stat-value" id="profileTDEE">--</span>
+                            <span class="stat-unit">kcal/day</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="scripts/dashboard.js"></script>
+        
+</body>
+</html>
